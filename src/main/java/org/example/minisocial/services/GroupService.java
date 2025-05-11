@@ -23,6 +23,9 @@ public class GroupService {
 	@EJB
 	private UserService userService;
 
+	@EJB
+	private ActivityLogService activityLogService;
+
 	public List<Group> getGroups() {
 		List<Group> groups = new ArrayList<>();
 		em.createQuery("select g from Group g", Group.class);
@@ -99,6 +102,7 @@ public class GroupService {
 		GroupJoinRequest request = new GroupJoinRequest(user, group);
 		em.persist(request);
 		notificationService.notifyGroupJoin(group.getAdminCreator().getId(),groupId,userId);
+		activityLogService.logActivity(userId,"Get pending", "Get Pending group join requests");
 		return request.toDto();
 	}
 	

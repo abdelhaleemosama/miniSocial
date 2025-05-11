@@ -21,6 +21,9 @@ public class PostService {
 	private EntityManager em;
 
 	@EJB
+	private ActivityLogService activityLogService;
+
+	@EJB
 	private NotificationService notificationService;
 	public Post createPost(Post post, Long userId) {
 		User user = em.find(User.class, userId);
@@ -30,7 +33,8 @@ public class PostService {
 		user.addPost(post);
 		em.merge(user);
 		em.persist(post);
-        return post;
+		activityLogService.logActivity(userId,"Create Post", "Created Post non group specific");
+		return post;
 	}
 	
 	public Post createGroupSpecificPost(Post post, Long userId, Long groupId) {
