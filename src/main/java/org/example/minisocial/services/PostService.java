@@ -51,9 +51,9 @@ public class PostService {
             throw new SecurityException("User is not a member of the group");
         }
 		group.getPosts().add(post);
-		em.merge(group);
 		post.setGroup(group);
 		em.persist(post);
+		em.merge(group);
         return post;
 	}
 	

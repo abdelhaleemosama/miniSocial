@@ -34,8 +34,8 @@ public class PostResource {
 
     @Path("/edit/{id}")
     @POST
-    public PostDto updatePost( Post post, @PathParam("id") long id ) {
-        return postService.updatePost(id,post).toDto();
+    public PostDto1 updatePost( Post post, @PathParam("id") long id ) {
+        return postService.updatePost(id,post).toDto1();
     }
 
     @Path("/{id}")
